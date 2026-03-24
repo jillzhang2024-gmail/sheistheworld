@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>她世界 | 女性成长社区 | 女性创业与终身学习平台</title>
+  <meta
+    name="description"
+    content="她世界是一个致力于陪伴女性终身学习、成长与共创的私域社区，连接个体成长、关系协作与事业共创。"
+  />
+  <style>
+    :root {
+      --bg: #fffaf8;
+      --bg-soft: #fff3ef;
+      --card: #ffffff;
+      --text: #2d1f1b;
+      --subtext: #6d5a54;
+      --primary: #a63f3f;
+      --primary-dark: #8e3131;
+      --line: #ead8d1;
+      --shadow: 0 10px 30px rgba(120, 70, 50, 0.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--subtext);
+      max-width: 760px;
+      margin: 0 0 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--primary);
+      background: #fdecea;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 250, 248, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(234, 216, 209, 0.7);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--subtext);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 68px 0 52px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 224, 218, 0.7), transparent 30%),
+        linear-gradient(180deg, #fffaf8 0%, #fff4ef 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.12;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--subtext);
+      margin: 0 0 28px;
+      max-width: 660px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #fff, #fff7f4);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-quote {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 13px;
+      color: var(--subtext);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      height: 100%;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--subtext);
+      font-size: 15px;
+    }
+
+    .story-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-list {
+      margin: 18px 0 0;
+      padding-left: 18px;
+      color: var(--subtext);
+    }
+
+    .story-list li {
+      margin: 8px 0;
+    }
+
+    .world-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .world-card::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -28px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(166, 63, 63, 0.06);
+    }
+
+    .world-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fdecea;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--subtext);
+      font-size: 15px;
+    }
+
+    .list li {
+      margin: 8px 0;
+    }
+
+    .pill-wrap {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(120, 70, 50, 0.04);
+    }
+
+    .path {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .path-step {
+      background: linear-gradient(180deg, #fff, #fff9f7);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .path-step strong {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--primary);
+      background: #fdecea;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .path-step h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .path-step p {
+      margin: 0;
+      color: var(--subtext);
+      font-size: 15px;
+    }
+
+    .compare {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 15px;
+    }
+
+    th {
+      background: #fff6f2;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #fff4ef 0%, #fff 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta h2 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+
+    .cta p {
+      margin: 0;
+      color: var(--subtext);
+    }
+
+    .founders {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .founder {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .founder-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .founder h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .founder small {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .founder p {
+      margin: 0;
+      color: var(--subtext);
+      font-size: 15px;
+    }
+
+    .footer {
+      padding: 28px 0 52px;
+      color: var(--subtext);
+      font-size: 14px;
+    }
+
+    .footer-box {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--subtext);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .path,
+      .founders,
+      .grid-2,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .cta {
+        padding: 28px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#" class="logo">她世界</a>
+      <nav class="nav-links">
+        <a href="#about">关于我们</a>
+        <a href="#worlds">三重世界</a>
+        <a href="#services">服务内容</a>
+        <a href="#path">成长路径</a>
+        <a href="#founders">发起人</a>
+        <a href="#join" class="btn btn-primary">加入她世界</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">女性终身成长 · 私域共创社区</span>
+          <h1>她的世界<br />她们的世界<br />她们共创的世界</h1>
+          <p>
+            她世界是一个致力于陪伴女性终身学习、成长与共创的社区。
+            在这里，你可以从个体成长出发，走向关系连接，最终进入资源共享与事业共创。
+          </p>
+          <div class="btn-group">
+            <a href="#join" class="btn btn-primary">预约体验</a>
+            <a href="#worlds" class="btn btn-secondary">了解三重世界</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <p class="hero-quote">
+            “不是闺蜜，也不只是姐妹，而是彼此选择的人生合伙人。”
+          </p>
+          <p class="muted">
+            从 2007 年相识至今，18 年同行，三次合伙创业，
+            她们用长期主义，证明女性之间也可以建立深度信任、持续陪伴与事业共创的关系。
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>18年</strong>
+              <span>同行关系</span>
+            </div>
+            <div class="stat">
+              <strong>3次</strong>
+              <span>创业合伙</span>
+            </div>
+            <div class="stat">
+              <strong>3重</strong>
+              <span>成长维度</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <span class="eyebrow">关于她世界</span>
+        <h2 class="section-title">为什么是社区，而不是社群？</h2>
+        <p class="section-desc">
+          在一个高度线上化、视频化、AI化的时代，真实的线下触感、情绪温度和长期关系正在变得稀缺。
+          她世界更在意人与人之间的真实陪伴，而不是只追求流量、效率与短期互动。
+        </p>
+
+        <div class="story-box">
+          <h3>她世界的底层逻辑</h3>
+          <ul class="story-list">
+            <li>去流量化：不把关系当作流量池。</li>
+            <li>去功利化：不把连接只理解为交换。</li>
+            <li>去效率化：尊重成长的节奏和时间成本。</li>
+            <li>强调长期主义：相信认知、情感与事业可以共同生长。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="worlds">
+      <div class="container">
+        <span class="eyebrow">核心模型</span>
+        <h2 class="section-title">《她世界》的三重世界</h2>
+        <p class="section-desc">
+          三重世界代表女性人生中同样重要的三重维度：个体成长、关系协作、事业共创。
+          它们没有先后之分，而是在真实人生中彼此交织、循环升级。
+        </p>
+
+        <div class="grid-3">
+          <article class="card world-card">
+            <span class="world-tag">第一重</span>
+            <h3>她的世界</h3>
+            <p>关注独特、差异与主体性，从个体成长开始，帮助女性更清晰地认识自己。</p>
+            <ul class="list">
+              <li>一对一深度陪伴</li>
+              <li>女性人物故事分享</li>
+              <li>真实优质人物对谈</li>
+              <li>人生说明书开启</li>
+              <li>个人主题演讲 / 艺术展 / 生日会</li>
+            </ul>
+          </article>
+
+          <article class="card world-card">
+            <span class="world-tag">第二重</span>
+            <h3>她们的世界</h3>
+            <p>强调尊重、合作与包容，在连接中建立更真实、更稳定的女性关系。</p>
+            <ul class="list">
+              <li>多人沙龙 / 聊天局 / 研习社</li>
+              <li>主题定制活动</li>
+              <li>主题研学与考察</li>
+              <li>美学 / 国学 / 珠宝 / 茶道 / 香道</li>
+              <li>艺术展览观演与新商业形式考察</li>
+            </ul>
+          </article>
+
+          <article class="card world-card">
+            <span class="world-tag">第三重</span>
+            <h3>她们共创的世界</h3>
+            <p>从成长走向资源共享与事业共创，让价值、影响力与掌控力真正落地。</p>
+            <ul class="list">
+              <li>私域资源共享整合</li>
+              <li>初创产品试验反馈</li>
+              <li>轻创业平台考察对接</li>
+              <li>商业趋势 / 财富规划 / 房产配置</li>
+              <li>权益保护 / AI应用 / 创业支持</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <span class="eyebrow">服务内容</span>
+        <h2 class="section-title">你可以在这里得到什么</h2>
+        <p class="section-desc">
+          她世界既有高质量陪伴，也有知识、能力与创业资源支持。你可以从任何一个入口进入，
+          用自己的节奏停留、成长和共创。
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>陪伴形式</h3>
+            <div class="pill-wrap" style="margin-top: 18px;">
+              <span class="pill">一对一长谈</span>
+              <span class="pill">多人沙龙</span>
+              <span class="pill">主题访谈</span>
+              <span class="pill">研习社</span>
+              <span class="pill">训练营</span>
+              <span class="pill">手工坊</span>
+              <span class="pill">主题分享</span>
+              <span class="pill">能力训练</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>服务主题</h3>
+            <div class="pill-wrap" style="margin-top: 18px;">
+              <span class="pill">创业</span>
+              <span class="pill">美学</span>
+              <span class="pill">国学</span>
+              <span class="pill">管理</span>
+              <span class="pill">法律</span>
+              <span class="pill">金融</span>
+              <span class="pill">珠宝</span>
+              <span class="pill">心理</span>
+              <span class="pill">表达</span>
+              <span class="pill">沟通</span>
+              <span class="pill">财商</span>
+              <span class="pill">AI应用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="path">
+      <div class="container">
+        <span class="eyebrow">成长路径</span>
+        <h2 class="section-title">从认知到能力，再到事业</h2>
+        <p class="section-desc">
+          她世界不是单点活动，而是一条完整的成长路径。
+          从知识输入、能力塑造，到资源对接与轻创业支持，帮助女性逐步建立自己的生活与事业结构。
+        </p>
+
+        <div class="path">
+          <div class="path-step">
+            <strong>Step 01</strong>
+            <h3>她学院</h3>
+            <p>
+              围绕创业、美学、国学、管理、法律、金融、珠宝、心理等主题，
+              提供系统性知识输入与认知升级。
+            </p>
+          </div>
+
+          <div class="path-step">
+            <strong>Step 02</strong>
+            <h3>她能力</h3>
+            <p>
+              聚焦思维、表达、沟通与事业线挖掘，
+              让抽象认知逐步转化为真实可用的能力。
+            </p>
+          </div>
+
+          <div class="path-step">
+            <strong>Step 03</strong>
+            <h3>她创业</h3>
+            <p>
+              通过资源共享、试验反馈、平台考察与项目对接，
+              帮助女性将成长积累转化为事业机会。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">差异化价值</span>
+        <h2 class="section-title">她世界和普通社群有什么不同？</h2>
+        <p class="section-desc">
+          她世界更像一个长期生长的社区，而不是短期热闹的社群。
+        </p>
+
+        <div class="compare">
+          <table>
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>普通社群</th>
+                <th>她世界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>关系逻辑</td>
+                <td>以信息交换为主</td>
+                <td>以真实陪伴与深度连接为主</td>
+              </tr>
+              <tr>
+                <td>增长方式</td>
+                <td>追求扩张与流量</td>
+                <td>重视长期主义与自然生长</td>
+              </tr>
+              <tr>
+                <td>参与体验</td>
+                <td>高频浅连接</td>
+                <td>低噪音、高质量的深连接</td>
+              </tr>
+              <tr>
+                <td>核心价值</td>
+                <td>即时信息与短期收益</td>
+                <td>认知成长、关系信任、事业共创</td>
+              </tr>
+              <tr>
+                <td>用户角色</td>
+                <td>成员</td>
+                <td>既是客人，也可以成为主人</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">底层能力</span>
+        <h2 class="section-title">女性成长的三项人生底盘</h2>
+        <p class="section-desc">
+          健康、情感、事业，是整个人生的底盘；学习力、认知力、进取力，是实现经济独立的重要基石。
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>健康</h3>
+            <p>让身体与精神都有稳定的承载力，是长期成长的基础。</p>
+          </div>
+          <div class="card">
+            <h3>情感</h3>
+            <p>建立更成熟的关系系统，获得确定的情绪价值与支持感。</p>
+          </div>
+          <div class="card">
+            <h3>事业</h3>
+            <p>找到个人价值的表达路径，并逐步形成可持续的事业结构。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="founders">
+      <div class="container">
+        <span class="eyebrow">发起人</span>
+        <h2 class="section-title">她们发起，她们加入，她们共创</h2>
+        <p class="section-desc">
+          她世界的发起，源于真实关系、长期同行与共同创业的经历。
+          她们希望用自己的认知、阅历与真挚付出，丰盈更多女性的生命体验。
+        </p>
+
+        <div class="founders">
+          <div class="founder">
+            <img
+              src="./images/shen.jpg"
+              class="founder-avatar"
+              alt="她世界创始人沈燕燕"
+              loading="lazy"
+              width="90"
+              height="90"
+            >
+            <div>
+              <h3>沈燕燕</h3>
+              <small>《她世界》发起人</small>
+              <p>
+                以长期主义与真实关系为核心，关注女性成长、陪伴与私域社区建设，
+                致力于打造一个既有精神归属，也有现实支持的女性共创空间。
+              </p>
+            </div>
+          </div>
+
+          <div class="founder">
+            <img
+              src="./images/chai.jpg"
+              class="founder-avatar"
+              alt="她世界创始人柴京"
+              loading="lazy"
+              width="90"
+              height="90"
+            >
+            <div>
+              <h3>柴京</h3>
+              <small>《她世界》发起人</small>
+              <p>
+                聚焦认知、情绪与事业的整合式成长，
+                希望帮助女性在复杂时代中获得更稳固的内在力量与更清晰的行动路径。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="join">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>期待你，来到《她世界》</h2>
+            <p>
+              你可以从任何一个入口开始。无论是想被陪伴、想持续学习，
+              还是想寻找资源连接与事业机会，这里都为你保留一个真实的位置。
+            </p>
+          </div>
+          <div class="btn-group">
+            <a href="mailto:hello@example.com" class="btn btn-primary">立即咨询</a>
+            <a href="https://weixin.qq.com/" class="btn btn-secondary" target="_blank" rel="noopener">添加微信</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-box">
+      <div>© 2026 她世界 She World. All rights reserved.</div>
+      <div>
+        城市入口：
+        <a href="#">北京</a> /
+        <a href="#">上海</a> /
+        <a href="#">深圳</a> /
+        <a href="#">杭州</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
